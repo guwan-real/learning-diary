@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="page-heading">
+  <p class="eyebrow">Tags</p>
+  <h1>{{ .Title }}</h1>
+</section>
+<section class="tag-cloud">
+  {{ range .Data.Terms.Alphabetical }}
+  <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>{{ .Count }}</span></a>
+  {{ end }}
+</section>
+{{ end }}

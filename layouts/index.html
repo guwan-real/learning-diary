@@ -1,0 +1,56 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Study log / Notes / Review</p>
+    <h1>{{ .Site.Title }}</h1>
+    <p>把今天的输入，整理成明天还能继续使用的知识。</p>
+    <div class="hero-actions">
+      <a class="button primary" href="{{ "notes/" | relURL }}">看笔记</a>
+      <a class="button" href="{{ "search/" | relURL }}">搜索内容</a>
+    </div>
+  </div>
+  <div class="hero-board" aria-hidden="true">
+    <div class="paper-card tilt-a">
+      <span>Question</span>
+      <strong>今天真正弄懂了什么？</strong>
+    </div>
+    <div class="paper-card tilt-b">
+      <span>Trace</span>
+      <strong>记录证据、例子和疑点</strong>
+    </div>
+    <div class="paper-card tilt-c">
+      <span>Review</span>
+      <strong>隔几天回来重新解释</strong>
+    </div>
+  </div>
+</section>
+
+<section class="section-grid">
+  {{ $sections := .Site.Params.mainSections | default (slice "notes") }}
+  {{ range $sections }}
+    {{ with $.Site.GetPage (printf "/%s" .) }}
+    <article class="section-panel">
+      <div>
+        <p class="eyebrow">{{ len .RegularPages }} entries</p>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p>{{ .Description }}</p>
+      </div>
+      <a class="arrow-link" href="{{ .RelPermalink }}" aria-label="打开 {{ .Title }}">→</a>
+    </article>
+    {{ end }}
+  {{ end }}
+</section>
+
+<section class="post-list-wrap">
+  <div class="section-title">
+    <p class="eyebrow">Recently</p>
+    <h2>最新记录</h2>
+  </div>
+  <div class="post-list">
+    {{ $pages := where .Site.RegularPages "Section" "in" (.Site.Params.mainSections | default (slice "notes")) }}
+    {{ range first 8 $pages }}
+      {{ partial "post-card.html" . }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

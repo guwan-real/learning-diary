@@ -1,0 +1,15 @@
+<article class="post-card">
+  <a class="post-card-link" href="{{ .RelPermalink }}">
+    <div class="meta-line">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <span>{{ .ReadingTime }} 分钟</span>
+    </div>
+    <h2>{{ .Title }}</h2>
+    <p>{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | plainify }}{{ end }}</p>
+    {{ with .Params.tags }}
+    <div class="tag-row">
+      {{ range first 4 . }}<span>#{{ . }}</span>{{ end }}
+    </div>
+    {{ end }}
+  </a>
+</article>

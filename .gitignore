@@ -1,0 +1,7 @@
+public/
+resources/
+.hugo_build.lock
+.codex-screenshots/
+
+.DS_Store
+Thumbs.db

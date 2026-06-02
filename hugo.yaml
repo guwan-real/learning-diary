@@ -1,0 +1,60 @@
+baseURL: "https://guwan-real.github.io/learning-diary/"
+locale: "zh-cn"
+title: "Learning Diary"
+enableRobotsTXT: true
+enableEmoji: true
+hasCJKLanguage: true
+summaryLength: 120
+
+pagination:
+  pagerSize: 8
+
+taxonomies:
+  tag: tags
+  category: categories
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+params:
+  author: "ft"
+  description: "把每天学到的东西认真留下来。"
+  mainSections:
+    - notes
+    - interview
+  math: true
+  toc: true
+
+markup:
+  highlight:
+    noClasses: false
+    lineNos: false
+    style: github
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
+    ordered: false
+
+menu:
+  main:
+    - name: "首页"
+      url: "/"
+      weight: 10
+    - name: "笔记"
+      url: "/notes/"
+      weight: 20
+    - name: "面试"
+      url: "/interview/"
+      weight: 30
+    - name: "归档"
+      url: "/archives/"
+      weight: 40
+    - name: "标签"
+      url: "/tags/"
+      weight: 50
+    - name: "搜索"
+      url: "/search/"
+      weight: 60

@@ -1,0 +1,14 @@
+[
+{{- $pages := where .Site.RegularPages "Type" "not in" (slice "page") -}}
+{{- range $index, $page := $pages -}}
+  {{- if $index -}},{{- end }}
+  {
+    "title": {{ $page.Title | jsonify }},
+    "url": {{ $page.RelPermalink | jsonify }},
+    "date": {{ $page.Date.Format "2006-01-02" | jsonify }},
+    "summary": {{ (or $page.Params.summary $page.Summary) | plainify | jsonify }},
+    "content": {{ $page.Plain | jsonify }},
+    "tags": {{ $page.Params.tags | jsonify }}
+  }
+{{- end }}
+]
